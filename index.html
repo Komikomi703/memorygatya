@@ -1,0 +1,1703 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Our 1st Anniversary</title>
+
+<style>
+
+/* =========================
+   基本設定
+========================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+
+    font-family:
+        "Hiragino Kaku Gothic ProN",
+        "Yu Gothic",
+        "Meiryo",
+        sans-serif;
+
+    color: white;
+
+    background:
+        radial-gradient(ellipse at 50% 100%, rgba(83,46,139,.55) 0%, transparent 45%),
+        radial-gradient(circle at 12% 12%, rgba(70,103,255,.26) 0%, transparent 19%),
+        radial-gradient(circle at 87% 28%, rgba(190,65,202,.16) 0%, transparent 21%),
+        linear-gradient(180deg, #02031a 0%, #070b38 48%, #14082d 100%);
+
+    background-size:
+        160px 160px,
+        230px 230px,
+        300px 300px,
+        cover;
+
+    background-attachment: fixed;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+
+    background-image:
+        radial-gradient(circle, white 0 1px, transparent 1.5px),
+        radial-gradient(circle, rgba(255,255,255,.7) 0 1px, transparent 1.5px);
+
+    background-size: 140px 140px, 210px 210px;
+
+    opacity: .72;
+}
+
+/* =========================
+   メイン
+========================= */
+
+.container {
+    position: relative;
+    z-index: 5;
+
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 45px 18px 80px;
+}
+
+/* =========================
+   タイトル
+========================= */
+
+.title {
+    text-align: center;
+
+    animation: fadeUp 1.5s ease;
+}
+
+.title-small {
+    font-size: 12px;
+    letter-spacing: 6px;
+    opacity: .75;
+    margin-bottom: 10px;
+}
+
+.title h1 {
+    font-family: Georgia, serif;
+
+    font-size: clamp(38px, 10vw, 68px);
+    font-weight: normal;
+
+    letter-spacing: 3px;
+
+    text-shadow:
+        0 0 10px rgba(255,255,255,.5),
+        0 0 30px rgba(255,150,220,.5);
+}
+
+.title-date {
+    margin-top: 12px;
+
+    font-size: 12px;
+    letter-spacing: 4px;
+
+    opacity: .65;
+}
+
+.intro-message {
+    width: min(500px, 94vw);
+
+    margin-top: 24px;
+    padding: 18px 22px;
+
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 18px;
+
+    background: rgba(255,255,255,.09);
+    backdrop-filter: blur(10px);
+
+    font-size: 14px;
+    line-height: 2;
+    text-align: left;
+
+    animation: fadeUp 1.8s ease;
+}
+
+/* =========================
+   花火
+========================= */
+
+.firework {
+    position: fixed;
+
+    z-index: 2;
+
+    width: 6px;
+    height: 6px;
+
+    border-radius: 50%;
+
+    background: white;
+
+    box-shadow:
+        0 -76px 0 -1px #fff2b5,
+        38px -66px 0 0 #ffcf76,
+        66px -38px 0 -1px #fff0a9,
+        76px 0 0 0 #ffba67,
+        66px 38px 0 -1px #fff0a9,
+        38px 66px 0 0 #ffcf76,
+        0 76px 0 -1px #fff2b5,
+        -38px 66px 0 0 #ffcf76,
+        -66px 38px 0 -1px #fff0a9,
+        -76px 0 0 0 #ffba67,
+        -66px -38px 0 -1px #fff0a9,
+        -38px -66px 0 0 #ffcf76;
+
+    opacity: 0;
+
+    animation: firework 3.8s infinite;
+}
+
+.firework::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    width: 175px;
+    height: 175px;
+
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+
+    background: repeating-conic-gradient(
+        from 4deg,
+        transparent 0 10deg,
+        rgba(255,215,133,.95) 11deg 13deg,
+        transparent 14deg 26deg
+    );
+
+    -webkit-mask: radial-gradient(circle, transparent 0 13%, #000 16% 62%, transparent 72%);
+    mask: radial-gradient(circle, transparent 0 13%, #000 16% 62%, transparent 72%);
+
+    filter: drop-shadow(0 0 8px rgba(255,190,95,.85));
+}
+
+.firework::after {
+    content: "✦";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    color: #fff7d0;
+    font-size: 26px;
+    text-shadow: 0 0 12px #fff, 0 0 28px #ffd36d;
+    transform: translate(-50%, -54%);
+}
+
+.firework.one {
+    top: 16%;
+    left: 12%;
+}
+
+.firework.two {
+    top: 20%;
+    right: 12%;
+    animation-delay: 1.1s;
+}
+
+.firework.two,
+.firework.four,
+.firework.six {
+    background: #ffd9fb;
+    box-shadow:
+        0 -70px 0 -1px #fff1fd,
+        35px -61px 0 0 #f2b3ff,
+        61px -35px 0 -1px #ffe3ff,
+        70px 0 0 0 #d691fa,
+        61px 35px 0 -1px #ffe3ff,
+        35px 61px 0 0 #f2b3ff,
+        0 70px 0 -1px #fff1fd,
+        -35px 61px 0 0 #f2b3ff,
+        -61px 35px 0 -1px #ffe3ff,
+        -70px 0 0 0 #d691fa,
+        -61px -35px 0 -1px #ffe3ff,
+        -35px -61px 0 0 #f2b3ff;
+}
+
+.firework.two::before,
+.firework.four::before,
+.firework.six::before {
+    background: repeating-conic-gradient(
+        from 4deg,
+        transparent 0 10deg,
+        rgba(239,159,255,.95) 11deg 13deg,
+        transparent 14deg 26deg
+    );
+
+    filter: drop-shadow(0 0 8px rgba(228,126,255,.85));
+}
+
+.firework.three {
+    top: 56%;
+    left: 8%;
+    animation-delay: 2.2s;
+}
+
+.firework.four {
+    top: 48%;
+    right: 8%;
+    animation-delay: .45s;
+}
+
+.firework.five {
+    top: 71%;
+    left: 22%;
+    animation-delay: 2.8s;
+}
+
+.firework.six {
+    top: 74%;
+    right: 20%;
+    animation-delay: 1.8s;
+}
+
+@keyframes firework {
+
+    0% {
+        opacity: 0;
+        transform: scale(.2);
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    70% {
+        opacity: .8;
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(1.32);
+    }
+}
+
+/* =========================
+   ガチャカード
+========================= */
+
+.gacha-card {
+    width: min(420px, 94vw);
+
+    margin-top: 35px;
+
+    padding: 28px 20px 32px;
+
+    border-radius: 32px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.16),
+            rgba(255,255,255,.06)
+        );
+
+    border:
+        1px solid rgba(255,255,255,.25);
+
+    backdrop-filter: blur(18px);
+
+    box-shadow:
+        0 25px 70px rgba(0,0,0,.45),
+        inset 0 0 35px rgba(255,255,255,.04);
+
+    text-align: center;
+}
+
+.gacha-label {
+    font-size: 12px;
+    letter-spacing: 4px;
+    opacity: .7;
+
+    margin-bottom: 20px;
+}
+
+.sound-toggle {
+    margin-bottom: 12px;
+    padding: 7px 12px;
+
+    border: 1px solid rgba(255,255,255,.35);
+    border-radius: 20px;
+
+    background: rgba(11,8,43,.38);
+    color: white;
+
+    font-size: 11px;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+}
+
+/* =========================
+   ガチャマシーン
+========================= */
+
+.machine {
+    position: relative;
+
+    width: 270px;
+    height: 320px;
+
+    margin: auto;
+
+    transition: .2s;
+}
+
+.machine.shake {
+    animation: machineShake .6s ease;
+}
+
+@keyframes machineShake {
+
+    0%,100% {
+        transform: translateX(0) rotate(0);
+    }
+
+    15% {
+        transform: translateX(-10px) rotate(-4deg);
+    }
+
+    30% {
+        transform: translateX(10px) rotate(4deg);
+    }
+
+    45% {
+        transform: translateX(-8px) rotate(-3deg);
+    }
+
+    60% {
+        transform: translateX(8px) rotate(3deg);
+    }
+
+    75% {
+        transform: translateX(-4px);
+    }
+}
+
+/* ガラス部分 */
+
+.machine-glass {
+    position: absolute;
+
+    top: 18px;
+    left: 35px;
+
+    width: 200px;
+    height: 180px;
+
+    border-radius: 50% 50% 42% 42%;
+
+    background:
+        radial-gradient(
+            circle at 35% 25%,
+            rgba(255,255,255,.9),
+            rgba(255,255,255,.25) 35%,
+            rgba(150,100,190,.25)
+        );
+
+    border: 5px solid #b8d7ff;
+
+    box-shadow:
+        inset 0 0 26px rgba(255,255,255,.38),
+        0 0 0 5px #263769,
+        0 9px 26px rgba(0,0,0,.4);
+
+    overflow: hidden;
+}
+
+.machine-glass::before {
+    content: "♥";
+    position: absolute;
+    top: 25px;
+    left: 50%;
+
+    color: #ff629f;
+    font-size: 56px;
+    line-height: 1;
+    text-shadow: 0 0 11px #ff9bc4, 0 0 24px rgba(255,61,144,.8);
+    transform: translateX(-50%);
+}
+
+.machine-glass::after {
+    content: "";
+    position: absolute;
+    top: 18px;
+    left: 29px;
+
+    width: 24px;
+    height: 54px;
+
+    border-radius: 50%;
+    background: rgba(255,255,255,.64);
+    transform: rotate(26deg);
+}
+
+/* カプセル */
+
+.capsule {
+    position: absolute;
+
+    width: 28px;
+    height: 28px;
+
+    border-radius: 50%;
+
+    background: linear-gradient(
+        145deg,
+        white,
+        #ffd8ef
+    );
+
+    box-shadow:
+        0 3px 8px rgba(0,0,0,.25);
+}
+
+.capsule:nth-child(1) {
+    left: 20px;
+    bottom: 15px;
+}
+
+.capsule:nth-child(2) {
+    left: 55px;
+    bottom: 12px;
+}
+
+.capsule:nth-child(3) {
+    left: 90px;
+    bottom: 15px;
+}
+
+.capsule:nth-child(4) {
+    left: 42px;
+    bottom: 48px;
+}
+
+.capsule:nth-child(5) {
+    left: 78px;
+    bottom: 45px;
+}
+
+.capsule:nth-child(6) {
+    left: 110px;
+    bottom: 42px;
+}
+
+/* 本体 */
+
+.machine-body {
+    position: absolute;
+
+    left: 20px;
+    bottom: 0;
+
+    width: 230px;
+    height: 160px;
+
+    border-radius: 16px 16px 32px 32px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #694180,
+            #2b1d5b
+        );
+
+    border: 5px solid #b783ed;
+
+    box-shadow:
+        inset 0 8px 0 rgba(255,255,255,.18),
+        0 0 0 5px #26113f,
+        0 15px 35px rgba(0,0,0,.4);
+}
+
+.machine-body::before {
+    content: "";
+    position: absolute;
+    top: -22px;
+    left: 37px;
+
+    width: 148px;
+    height: 24px;
+
+    border: 4px solid #c99df7;
+    border-radius: 8px;
+    background: linear-gradient(90deg, #56316b, #9870b2, #56316b);
+    box-shadow: 0 0 0 4px #2b1749;
+}
+
+/* ボタン */
+
+.machine-button {
+    position: absolute;
+
+    left: 91px;
+    bottom: 53px;
+
+    width: 42px;
+    height: 42px;
+
+    border-radius: 50%;
+
+    background: radial-gradient(circle at 35% 30%, white, #f7a0ff 45%, #7f44b4);
+
+    border: 4px solid #f6d882;
+
+    box-shadow:
+        0 6px 0 #311451,
+        0 7px 15px rgba(0,0,0,.25);
+}
+
+/* 排出口 */
+
+.machine-slot {
+    position: absolute;
+
+    left: 58px;
+    bottom: 19px;
+
+    width: 110px;
+    height: 14px;
+
+    border-radius: 10px;
+
+    background: #170d2b;
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.12);
+}
+
+.side-character {
+    position: fixed;
+    z-index: 3;
+
+    display: grid;
+    place-items: center;
+
+    width: 78px;
+    height: 78px;
+
+    border: 4px solid #24133f;
+    border-radius: 14px;
+
+    background: linear-gradient(145deg, #563378, #281447);
+    box-shadow: 0 0 0 3px #c78bff, 0 10px 25px rgba(0,0,0,.35);
+
+    font-size: 44px;
+    filter: drop-shadow(0 0 9px rgba(255,210,105,.4));
+}
+
+.side-character.explorer {
+    left: max(12px, calc(50% - 340px));
+    bottom: 38px;
+}
+
+.side-character.sheep {
+    right: max(12px, calc(50% - 340px));
+    bottom: 38px;
+}
+
+@media (max-width: 680px) {
+    .side-character {
+        width: 54px;
+        height: 54px;
+        border-width: 3px;
+        font-size: 30px;
+    }
+
+    .side-character.explorer {
+        left: 7px;
+        bottom: 12px;
+    }
+
+    .side-character.sheep {
+        right: 7px;
+        bottom: 12px;
+    }
+}
+
+/* =========================
+   ボタン
+========================= */
+
+.gacha-button {
+    width: 100%;
+
+    margin-top: 25px;
+
+    padding: 17px;
+
+    border: none;
+    border-radius: 50px;
+
+    color: white;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    letter-spacing: 2px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #ff79b7,
+            #cf82ff
+        );
+
+    box-shadow:
+        0 8px 25px rgba(255,100,190,.35);
+
+    cursor: pointer;
+
+    transition: .2s;
+}
+
+.gacha-button:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 12px 30px rgba(255,100,190,.5);
+}
+
+.gacha-button:active {
+    transform: translateY(3px);
+}
+
+.gacha-button:disabled {
+    opacity: .6;
+    cursor: default;
+}
+
+.instruction {
+    margin-top: 12px;
+
+    font-size: 12px;
+
+    opacity: .6;
+}
+
+/* =========================
+   結果
+========================= */
+
+.result {
+    display: none;
+
+    margin-top: 35px;
+
+    animation: resultAppear .8s ease;
+}
+
+.result.show {
+    display: block;
+}
+
+@keyframes resultAppear {
+
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(.9) rotate(-2deg);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1) rotate(0);
+    }
+}
+
+/* ポラロイド */
+
+.polaroid {
+    width: 100%;
+
+    padding: 10px 10px 55px;
+
+    background: white;
+
+    border-radius: 4px;
+
+    box-shadow:
+        0 20px 45px rgba(0,0,0,.4);
+
+    transform: rotate(-1deg);
+}
+
+.polaroid img {
+    display: block;
+
+    width: 100%;
+
+    aspect-ratio: 1 / 1;
+
+    object-fit: cover;
+}
+
+.memory-number {
+    margin-top: 20px;
+
+    font-size: 11px;
+
+    letter-spacing: 4px;
+
+    opacity: .6;
+}
+
+.memory-title {
+    margin-top: 7px;
+
+    font-family: Georgia, serif;
+
+    font-size: 27px;
+
+    text-shadow:
+        0 0 15px rgba(255,180,220,.4);
+}
+
+.message {
+    min-height: 80px;
+
+    margin-top: 17px;
+
+    padding: 18px;
+
+    border-radius: 18px;
+
+    background: rgba(255,255,255,.1);
+
+    font-size: 14px;
+
+    line-height: 2;
+
+    text-align: left;
+}
+
+/* =========================
+   集めた思い出
+========================= */
+
+.collection {
+    margin-top: 25px;
+
+    display: flex;
+    justify-content: center;
+
+    gap: 7px;
+}
+
+.collection-item {
+    width: 48px;
+    height: 48px;
+
+    border-radius: 8px;
+
+    overflow: hidden;
+
+    border: 1px solid rgba(255,255,255,.3);
+
+    opacity: .35;
+
+    transition: .5s;
+}
+
+.collection-item.found {
+    opacity: 1;
+
+    box-shadow:
+        0 0 15px rgba(255,180,230,.5);
+}
+
+.collection-item img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+/* =========================
+   最後の画面
+========================= */
+
+.final-screen {
+    display: none;
+
+    position: fixed;
+    inset: 0;
+
+    z-index: 100;
+
+    padding: 30px 20px;
+
+    overflow-y: auto;
+
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(90,50,120,.95),
+            rgba(5,5,30,.98)
+        );
+
+    text-align: center;
+
+    animation: finalFade 1.5s ease;
+}
+
+.final-screen.show {
+    display: flex;
+
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+@keyframes finalFade {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.final-heart {
+    font-size: 45px;
+
+    animation: heartBeat 1.5s infinite;
+}
+
+@keyframes heartBeat {
+
+    0%,100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.15);
+    }
+}
+
+.final-screen h2 {
+    margin-top: 15px;
+
+    font-family: Georgia, serif;
+
+    font-size: clamp(30px, 8vw, 55px);
+
+    font-weight: normal;
+
+    text-shadow:
+        0 0 20px rgba(255,180,230,.6);
+}
+
+.final-days {
+    margin-top: 8px;
+
+    font-size: 11px;
+
+    letter-spacing: 4px;
+
+    opacity: .65;
+}
+
+.letter {
+    width: min(500px, 94vw);
+
+    margin-top: 28px;
+
+    padding: 28px 23px;
+
+    border-radius: 20px;
+
+    background: rgba(255,255,255,.1);
+
+    border: 1px solid rgba(255,255,255,.18);
+
+    backdrop-filter: blur(10px);
+
+    font-size: 14px;
+
+    line-height: 2.2;
+
+    text-align: left;
+}
+
+.close-final {
+    margin-top: 25px;
+
+    padding: 12px 28px;
+
+    border: 1px solid rgba(255,255,255,.4);
+
+    border-radius: 30px;
+
+    background: transparent;
+
+    color: white;
+
+    cursor: pointer;
+}
+
+/* =========================
+   大量の最後の花火
+========================= */
+
+.final-firework {
+    position: fixed;
+
+    width: 4px;
+    height: 4px;
+
+    border-radius: 50%;
+
+    background: white;
+
+    box-shadow:
+        0 -90px 0 0 #ffd7ef,
+        64px -64px 0 0 #ffd7ef,
+        90px 0 0 0 #ffd7ef,
+        64px 64px 0 0 #ffd7ef,
+        0 90px 0 0 #ffd7ef,
+        -64px 64px 0 0 #ffd7ef,
+        -90px 0 0 0 #ffd7ef,
+        -64px -64px 0 0 #ffd7ef;
+
+    animation: finalFirework 2s ease-out forwards;
+}
+
+@keyframes finalFirework {
+
+    0% {
+        opacity: 0;
+        transform: scale(.1);
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(1.3);
+    }
+}
+
+@keyframes fadeUp {
+
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+</style>
+</head>
+
+
+<body>
+
+<!-- 通常の花火 -->
+<div class="firework one"></div>
+<div class="firework two"></div>
+<div class="firework three"></div>
+<div class="firework four"></div>
+<div class="firework five"></div>
+<div class="firework six"></div>
+
+<div class="side-character explorer" aria-hidden="true">🧑‍🚀</div>
+<div class="side-character sheep" aria-hidden="true">🐑</div>
+
+
+<main class="container">
+
+    <!-- タイトル -->
+
+    <header class="title">
+
+        <div class="title-small">
+            OUR MEMORY
+        </div>
+
+        <h1>
+            1st Anniversary
+        </h1>
+
+        <div class="title-date">
+            365 DAYS WITH YOU
+        </div>
+
+    </header>
+
+
+    <div class="intro-message">
+        だいち 一年間ありがとう！たくさんの思い出が作れたね。だいちのことをたくさん知ることができてますます好きになったよ♡ いつもありがとう。これからもよろしくね。大好きだよ💖
+    </div>
+
+
+    <!-- ガチャ -->
+
+    <section class="gacha-card">
+
+        <div class="gacha-label">
+            ✦ MEMORY GACHA ✦
+        </div>
+
+        <button class="sound-toggle" id="soundToggle" type="button" onclick="toggleSound()">
+            🔊 SOUND ON
+        </button>
+
+        <div class="machine" id="machine">
+
+            <div class="machine-glass">
+
+                <div class="capsule"></div>
+                <div class="capsule"></div>
+                <div class="capsule"></div>
+                <div class="capsule"></div>
+                <div class="capsule"></div>
+                <div class="capsule"></div>
+
+            </div>
+
+
+            <div class="machine-body">
+
+                <div class="machine-button"></div>
+
+                <div class="machine-slot"></div>
+
+            </div>
+
+        </div>
+
+
+        <div class="instruction">
+            ボタンを押して、1年間の思い出を集めてね♡
+        </div>
+
+
+        <button
+            class="gacha-button"
+            id="gachaButton"
+            onclick="drawMemory()"
+        >
+            🎁 思い出を引く
+        </button>
+
+
+        <!-- コレクション -->
+
+        <div class="collection">
+
+            <div class="collection-item" id="collection0">
+                <img src="images/memory1.jpg">
+            </div>
+
+            <div class="collection-item" id="collection1">
+                <img src="images/memory2.jpg">
+            </div>
+
+            <div class="collection-item" id="collection2">
+                <img src="images/memory3.jpg">
+            </div>
+
+            <div class="collection-item" id="collection3">
+                <img src="images/memory4.jpg">
+            </div>
+
+            <div class="collection-item" id="collection4">
+                <img src="images/memory5.jpg">
+            </div>
+
+        </div>
+
+
+        <div
+            id="counter"
+            style="
+                margin-top:12px;
+                font-size:11px;
+                opacity:.55;
+            "
+        >
+            MEMORY 0 / 5
+        </div>
+
+
+        <!-- 結果 -->
+
+        <div
+            class="result"
+            id="result"
+        >
+
+            <div class="polaroid">
+
+                <img
+                    id="memoryImage"
+                    src=""
+                    alt="思い出"
+                >
+
+            </div>
+
+
+            <div
+                class="memory-number"
+                id="memoryNumber"
+            >
+                MEMORY 01
+            </div>
+
+
+            <div
+                class="memory-title"
+                id="memoryTitle"
+            >
+                思い出
+            </div>
+
+
+            <div
+                class="message"
+                id="memoryMessage"
+            >
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- =========================
+     最後の画面
+========================= -->
+
+<div
+    class="final-screen"
+    id="finalScreen"
+>
+
+    <div class="final-heart">
+        💗
+    </div>
+
+
+    <h2>
+        Thank you for 1 year.
+    </h2>
+
+
+    <div class="final-days">
+        365 DAYS • 8,760 HOURS • COUNTLESS MEMORIES
+    </div>
+
+
+    <div class="letter" id="letter">
+
+        1年間、一緒にいてくれてありがとう。<br><br>
+
+        楽しかった日も、くだらないことで笑った日も、
+        ちょっと喧嘩した日も、全部大切な思い出です。<br><br>
+
+        この1年間で、たくさんの「好き」を
+        もらいました。<br><br>
+
+        これからも一緒にいろんなところに行って、
+        いっぱい笑って、いっぱい思い出を作ろうね。<br><br>
+
+        2年目も、その先も、
+        ずっと一緒にいられたら嬉しいです。<br><br>
+
+        これからもよろしくね。<br><br>
+
+        大好きだよ。♡<br><br>
+
+        <span style="opacity:.6;">
+            Happy 1st Anniversary.
+        </span>
+
+    </div>
+
+
+    <button
+        class="close-final"
+        onclick="closeFinal()"
+    >
+        思い出をもう一度見る
+    </button>
+
+</div>
+
+
+<script>
+
+/* =====================================================
+   💗 ここだけ変更すればOK
+===================================================== */
+
+const memories = [
+
+    {
+        image: "images/memory1.jpg",
+
+        title: "初めての思い出",
+
+        message:
+            "一か月記念日デート！ 東京タワーにすみだ水族館💭 楽しかった。また行こうね♡"
+    },
+
+
+    {
+        image: "images/memory2.jpg",
+
+        title: "一緒に過ごした日",
+
+        message:
+            "松戸花火大会２０２５！ 初めて付き合った日 ここから私たちの愛情物語は始まる。。。"
+    },
+
+
+    {
+        image: "images/memory3.jpg",
+
+        title: "忘れられない日",
+
+        message:
+            "おそろいのカーディガン着て宿泊🏨 ここからいろいろ学んできて今では、、"
+    },
+
+
+    {
+        image: "images/memory4.jpg",
+
+        title: "大好きな思い出",
+
+        message:
+            "半年記念 草津旅行！ 初めての草津で貸し切り温泉で楽しかったよ！ 湯もみも食べ歩きも全部楽しかった♡"
+    },
+
+
+    {
+        image: "images/memory5.jpg",
+
+        title: "これからも",
+
+        message:
+            "六本木イルミネーション！ 雨が降ってたけど綺麗でだいちといっしょに行けてよかった。また行こうねらぶ"
+    }
+
+];
+
+
+/* =====================================================
+   ガチャ処理
+===================================================== */
+
+let usedMemories = [];
+
+let isDrawing = false;
+
+let soundEnabled = true;
+let audioContext;
+
+
+function getAudioContext() {
+
+    if (!soundEnabled) return null;
+
+    const AudioContextClass =
+        window.AudioContext || window.webkitAudioContext;
+
+    if (!AudioContextClass) return null;
+
+    if (!audioContext) {
+        audioContext = new AudioContextClass();
+    }
+
+    if (audioContext.state === "suspended") {
+        audioContext.resume();
+    }
+
+    return audioContext;
+
+}
+
+
+function playTone(frequency, start, duration, type = "sine", volume = .07) {
+
+    const context = getAudioContext();
+
+    if (!context) return;
+
+    const oscillator = context.createOscillator();
+    const gain = context.createGain();
+
+    oscillator.type = type;
+    oscillator.frequency.setValueAtTime(frequency, start);
+
+    gain.gain.setValueAtTime(.0001, start);
+    gain.gain.exponentialRampToValueAtTime(volume, start + .02);
+    gain.gain.exponentialRampToValueAtTime(.0001, start + duration);
+
+    oscillator.connect(gain);
+    gain.connect(context.destination);
+
+    oscillator.start(start);
+    oscillator.stop(start + duration + .03);
+
+}
+
+
+function playGachaSound() {
+
+    const context = getAudioContext();
+
+    if (!context) return;
+
+    const now = context.currentTime;
+
+    playTone(523.25, now, .11, "triangle", .06);
+    playTone(659.25, now + .12, .11, "triangle", .06);
+    playTone(783.99, now + .24, .2, "sine", .08);
+
+}
+
+
+function playCelebrationSound() {
+
+    const context = getAudioContext();
+
+    if (!context) return;
+
+    const now = context.currentTime;
+
+    playTone(523.25, now, .16, "triangle", .07);
+    playTone(659.25, now + .16, .16, "triangle", .07);
+    playTone(783.99, now + .32, .18, "triangle", .08);
+    playTone(1046.5, now + .5, .7, "sine", .1);
+    playTone(1318.51, now + .5, .7, "sine", .055);
+
+}
+
+
+function toggleSound() {
+
+    soundEnabled = !soundEnabled;
+
+    document.getElementById("soundToggle").textContent =
+        soundEnabled ? "🔊 SOUND ON" : "🔇 SOUND OFF";
+
+}
+
+
+function drawMemory() {
+
+    if (isDrawing) return;
+
+
+    /* 全部集めたら最後の画面 */
+
+    if (usedMemories.length >= memories.length) {
+
+        showFinalScreen();
+
+        return;
+    }
+
+
+    isDrawing = true;
+
+    playGachaSound();
+
+
+    const machine =
+        document.getElementById("machine");
+
+    const button =
+        document.getElementById("gachaButton");
+
+
+    /* ガチャを揺らす */
+
+    machine.classList.remove("shake");
+
+    void machine.offsetWidth;
+
+    machine.classList.add("shake");
+
+
+    button.disabled = true;
+
+    button.textContent =
+        "🎰 思い出を探しています...";
+
+
+    /* 少し待ってから結果 */
+
+    setTimeout(() => {
+
+        const available =
+            memories
+            .map((_, index) => index)
+            .filter(index =>
+                !usedMemories.includes(index)
+            );
+
+
+        const randomIndex =
+            available[
+                Math.floor(
+                    Math.random() * available.length
+                )
+            ];
+
+
+        usedMemories.push(randomIndex);
+
+
+        const memory =
+            memories[randomIndex];
+
+
+        /* 写真 */
+
+        document.getElementById(
+            "memoryImage"
+        ).src = memory.image;
+
+
+        /* タイトル */
+
+        document.getElementById(
+            "memoryTitle"
+        ).textContent = memory.title;
+
+
+        /* メッセージ */
+
+        typeMessage(
+            memory.message
+        );
+
+
+        /* 番号 */
+
+        document.getElementById(
+            "memoryNumber"
+        ).textContent =
+            `MEMORY ${String(randomIndex + 1).padStart(2,"0")}`;
+
+
+        /* 結果を表示 */
+
+        const result =
+            document.getElementById("result");
+
+        result.classList.remove("show");
+
+        void result.offsetWidth;
+
+        result.classList.add("show");
+
+
+        /* コレクション */
+
+        document
+            .getElementById(
+                `collection${randomIndex}`
+            )
+            .classList.add("found");
+
+
+        /* カウンター */
+
+        document.getElementById(
+            "counter"
+        ).textContent =
+            `MEMORY ${usedMemories.length} / 5`;
+
+
+        /* ボタン */
+
+        button.disabled = false;
+
+        isDrawing = false;
+
+
+        if (
+            usedMemories.length === memories.length
+        ) {
+
+            button.textContent =
+                "💗 最後のサプライズを見る";
+
+        } else {
+
+            button.textContent =
+                "🎁 次の思い出を引く";
+
+        }
+
+    }, 900);
+
+}
+
+
+/* =====================================================
+   メッセージを1文字ずつ表示
+===================================================== */
+
+function typeMessage(text) {
+
+    const element =
+        document.getElementById(
+            "memoryMessage"
+        );
+
+
+    element.textContent = "";
+
+
+    let index = 0;
+
+
+    const timer =
+        setInterval(() => {
+
+            element.textContent +=
+                text[index];
+
+            index++;
+
+
+            if (index >= text.length) {
+
+                clearInterval(timer);
+
+            }
+
+        }, 35);
+
+}
+
+
+/* =====================================================
+   最後の画面
+===================================================== */
+
+function showFinalScreen() {
+
+    const screen =
+        document.getElementById(
+            "finalScreen"
+        );
+
+
+    screen.classList.add("show");
+
+    playCelebrationSound();
+
+
+    createFinalFireworks();
+
+}
+
+
+/* =====================================================
+   最後に大量の花火
+===================================================== */
+
+function createFinalFireworks() {
+
+    for (
+        let i = 0;
+        i < 18;
+        i++
+    ) {
+
+        setTimeout(() => {
+
+            const firework =
+                document.createElement(
+                    "div"
+                );
+
+
+            firework.className =
+                "final-firework";
+
+
+            firework.style.left =
+                Math.random() * 90 + 5 + "%";
+
+
+            firework.style.top =
+                Math.random() * 60 + 5 + "%";
+
+
+            firework.style.animationDelay =
+                Math.random() * .3 + "s";
+
+
+            document.body.appendChild(
+                firework
+            );
+
+
+            setTimeout(() => {
+
+                firework.remove();
+
+            }, 2500);
+
+        }, i * 180);
+
+    }
+
+}
+
+
+/* =====================================================
+   最後の画面を閉じる
+===================================================== */
+
+function closeFinal() {
+
+    document
+        .getElementById("finalScreen")
+        .classList.remove("show");
+
+}
+
+</script>
+
+</body>
+</html>
